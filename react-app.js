@@ -1,5 +1,4 @@
-
-const { useState } = React;
+const { useState, useEffect } = React;
 
 
 // ==============================
@@ -48,30 +47,90 @@ function SkillsApp() {
 // ==============================
 
 function ProjectCard({ title, description, demo, source, technologies }) {
+    const [showDetails, setShowDetails] = useState(false);
+
     return (
-        <div className="project">
+        <>
+            <div className="project">
 
-            <h3>{title}</h3>
+                <h3>{title}</h3>
 
-            <p>{description}</p>
+                <p>{description}</p>
 
-            <div className="project-tech">
-                {technologies.map((tech) => (
-                    <span key={tech}>{tech}</span>
-                ))}
+                <div className="project-tech">
+                    {technologies.map((tech) => (
+                        <span key={tech}>{tech}</span>
+                    ))}
+                </div>
+
+                <button
+                    className="project-details-btn"
+                    onClick={() => setShowDetails(true)}
+                >
+                    View Project Details →
+                </button>
+
             </div>
 
-            <a href={demo} target="_blank" rel="noreferrer">
-                Live Demo
-            </a>
+            {showDetails && (
+                <div
+                    className="project-modal-overlay"
+                    onClick={() => setShowDetails(false)}
+                >
+                    <div
+                        className="project-modal"
+                        role="dialog"
+                        aria-modal="true"
+                        aria-labelledby="project-modal-title"
+                        onClick={(e) => e.stopPropagation()}
+                    >
 
-            {source && (
-                <a href={source} target="_blank" rel="noreferrer">
-                    View Source
-                </a>
+                        <button
+                            className="modal-close"
+                            onClick={() => setShowDetails(false)}
+                            aria-label="Close project details"
+                        >
+                            ×
+                        </button>
+
+                        <h2 id="project-modal-title">{title}</h2>
+
+                        <p>{description}</p>
+
+                        <h3>Technologies Used</h3>
+
+                        <div className="project-tech">
+                            {technologies.map((tech) => (
+                                <span key={tech}>{tech}</span>
+                            ))}
+                        </div>
+
+                        <div className="modal-buttons">
+
+                            <a
+                                href={demo}
+                                target="_blank"
+                                rel="noreferrer"
+                            >
+                                Live Demo ↗
+                            </a>
+
+                            {source && (
+                                <a
+                                    href={source}
+                                    target="_blank"
+                                    rel="noreferrer"
+                                >
+                                    GitHub Source ↗
+                                </a>
+                            )}
+
+                        </div>
+
+                    </div>
+                </div>
             )}
-
-        </div>
+        </>
     );
 }
 
@@ -138,21 +197,21 @@ function ProjectsApp() {
 
             </div>
 
-           <p className="project-count">
-    Showing <strong>{filteredProjects.length}</strong> of{" "}
-    <strong>{projects.length}</strong> projects
-</p>
+            <p className="project-count">
+                Showing <strong>{filteredProjects.length}</strong> of{" "}
+                <strong>{projects.length}</strong> projects
+            </p>
 
-<div className="project-list">
+            <div className="project-list">
 
-    {filteredProjects.map((project) => (
-        <ProjectCard
-            key={project.title}
-            {...project}
-        />
-    ))}
+                {filteredProjects.map((project) => (
+                    <ProjectCard
+                        key={project.title}
+                        {...project}
+                    />
+                ))}
 
-</div>
+            </div>
 
             {filteredProjects.length === 0 && (
                 <p>No projects found.</p>
@@ -191,17 +250,21 @@ function ContactApp() {
             {submitted ? (
 
                 <div>
+
                     <p>
                         Thank you, {name}! Your message is ready.
                     </p>
 
-                    <button onClick={() => {
-                        setName("");
-                        setMessage("");
-                        setSubmitted(false);
-                    }}>
+                    <button
+                        onClick={() => {
+                            setName("");
+                            setMessage("");
+                            setSubmitted(false);
+                        }}
+                    >
                         Send Another Message
                     </button>
+
                 </div>
 
             ) : (
@@ -237,7 +300,242 @@ function ContactApp() {
 
 
 // ==============================
-// 5. RENDER REACT COMPONENTS
+// 5. JOURNEY COMPONENT
+// ==============================
+
+function JourneyApp() {
+
+    const milestones = [
+        {
+            year: "2025",
+            title: "Started University",
+            description: "Began my Computer Engineering journey at Gachon University in South Korea.",
+            icon: "🎓"
+        },
+        {
+            year: "2025",
+            title: "Web Development Begins",
+            description: "Started learning HTML, CSS and JavaScript and building my first web pages.",
+            icon: "💻"
+        },
+        {
+            year: "2026",
+            title: "Exploring APIs",
+            description: "Built interactive projects including a Book Search App and Pokémon Explorer.",
+            icon: "🚀"
+        },
+        {
+            year: "2026",
+            title: "Team Project",
+            description: "Collaborated on a Student Budget Tracker using HTML, CSS and JavaScript.",
+            icon: "🤝"
+        },
+        {
+            year: "2030",
+            title: "Expected Graduation",
+            description: "Looking forward to completing my Computer Engineering degree.",
+            icon: "🏆"
+        }
+    ];
+
+    return (
+        <div className="journey-timeline">
+
+            {milestones.map((item, index) => (
+
+                <div className="journey-item" key={index}>
+
+                    <div className="journey-icon">
+                        {item.icon}
+                    </div>
+
+                    <div className="journey-card">
+
+                        <span className="journey-year">
+                            {item.year}
+                        </span>
+
+                        <h3>{item.title}</h3>
+
+                        <p>{item.description}</p>
+
+                    </div>
+
+                </div>
+
+            ))}
+
+        </div>
+    );
+}
+// ==============================
+// 6. GITHUB COMPONENT
+// ==============================
+
+
+
+function GitHubApp() {
+
+    const username = "sushant0101n-gif";
+
+    const [profile, setProfile] = useState(null);
+    const [repos, setRepos] = useState([]);
+    const [loading, setLoading] = useState(true);
+    const [error, setError] = useState("");
+
+    useEffect(() => {
+
+        Promise.all([
+            fetch(`https://api.github.com/users/${username}`),
+            fetch(`https://api.github.com/users/${username}/repos?sort=updated&per_page=6`)
+        ])
+        .then(async (responses) => {
+
+            if (!responses[0].ok || !responses[1].ok) {
+                throw new Error("GitHub API error");
+            }
+
+            const profileData = await responses[0].json();
+            const repoData = await responses[1].json();
+
+            setProfile(profileData);
+            setRepos(repoData);
+            setLoading(false);
+
+        })
+        .catch(() => {
+            setError("Could not load GitHub information.");
+            setLoading(false);
+        });
+
+    }, []);
+
+    return (
+        <div className="github-wrapper">
+
+            <div className="github-card">
+
+                <div className="github-icon">
+                    {profile ? (
+                        <img
+                            src={profile.avatar_url}
+                            alt="GitHub profile"
+                            style={{
+                                width: "100%",
+                                height: "100%",
+                                borderRadius: "50%",
+                                objectFit: "cover"
+                            }}
+                        />
+                    ) : "🐙"}
+                </div>
+
+                <h3>
+                    {profile ? profile.name || username : "Sushant Neupane"}
+                </h3>
+
+                <p className="github-username">@{username}</p>
+
+                <p className="github-description">
+                    {profile && profile.bio
+                        ? profile.bio
+                        : "Computer Engineering student exploring web development, programming and building creative projects."}
+                </p>
+
+                {loading && <p>Loading GitHub information...</p>}
+
+                {error && <p>{error}</p>}
+
+                {profile && (
+                    <div className="github-stats">
+
+                        <div>
+                            <strong>{profile.public_repos}</strong>
+                            <span>Repositories</span>
+                        </div>
+
+                        <div>
+                            <strong>{profile.followers}</strong>
+                            <span>Followers</span>
+                        </div>
+
+                        <div>
+                            <strong>{profile.following}</strong>
+                            <span>Following</span>
+                        </div>
+
+                    </div>
+                )}
+
+                <a
+                    href={`https://github.com/${username}`}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="github-button"
+                >
+                    Visit My GitHub ↗
+                </a>
+
+            </div>
+
+            <div className="github-repositories">
+
+                <h3>Latest Repositories</h3>
+
+                {loading && <p>Loading repositories...</p>}
+
+                {error && <p>{error}</p>}
+
+                <div className="github-repo-list">
+
+                    {repos.map((repo) => (
+
+                        <a
+                            className="github-repo"
+                            href={repo.html_url}
+                            target="_blank"
+                            rel="noreferrer"
+                            key={repo.id}
+                        >
+
+                            <h4>{repo.name} ↗</h4>
+
+                            <p>
+                                {repo.description || "No description available."}
+                            </p>
+
+                            <div className="repo-info">
+
+                                <span>
+                                    💻 {repo.language || "Other"}
+                                </span>
+
+                                <span>
+                                    ⭐ {repo.stargazers_count}
+                                </span>
+
+                                <span>
+                                    🍴 {repo.forks_count}
+                                </span>
+
+                            </div>
+
+                        </a>
+
+                    ))}
+
+                </div>
+
+            </div>
+
+        </div>
+    );
+}
+
+    
+
+// ==============================
+// 6. RENDER REACT COMPONENTS
 // ==============================
 
 ReactDOM.createRoot(
@@ -253,3 +551,11 @@ ReactDOM.createRoot(
 ReactDOM.createRoot(
     document.getElementById("contact-root")
 ).render(<ContactApp />);
+
+
+ReactDOM.createRoot(
+    document.getElementById("journey-root")
+).render(<JourneyApp />);
+ReactDOM.createRoot(
+    document.getElementById("github-root")
+).render(<GitHubApp />);

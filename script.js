@@ -149,3 +149,85 @@ document.addEventListener("click", function(event) {
         console.log("Opening project: " + link.textContent.trim());
     }
 });
+// Mobile Navigation Menu
+// Mobile Navigation Menu
+const mobileMenuToggle = document.getElementById("menu-toggle");
+const mobileNavLinks = document.getElementById("nav-links");
+
+mobileMenuToggle.addEventListener("click", () => {
+    mobileNavLinks.classList.toggle("show-menu");
+
+    const isOpen = mobileNavLinks.classList.contains("show-menu");
+
+    mobileMenuToggle.setAttribute("aria-expanded", isOpen);
+    mobileMenuToggle.setAttribute(
+        "aria-label",
+        isOpen ? "Close navigation menu" : "Open navigation menu"
+    );
+});
+
+// Close menu after clicking a link
+document.querySelectorAll("#nav-links a").forEach(link => {
+    link.addEventListener("click", () => {
+        mobileNavLinks.classList.remove("show-menu");
+        mobileMenuToggle.setAttribute("aria-expanded", "false");
+        mobileMenuToggle.setAttribute("aria-label", "Open navigation menu");
+    });
+});
+
+// Always start the portfolio at the top
+if ("scrollRestoration" in history) {
+    history.scrollRestoration = "manual";
+}
+
+window.addEventListener("load", () => {
+    window.scrollTo(0, 0);
+});
+
+// ==============================
+// HERO TYPING ANIMATION
+// ==============================
+
+const typingText = document.getElementById("typing-text");
+
+if (typingText) {
+
+    const roles = [
+        "Computer Engineering Student",
+        "Frontend Developer",
+        "JavaScript Enthusiast",
+        "Future Software Engineer"
+    ];
+
+    let roleIndex = 0;
+    let charIndex = 0;
+    let deleting = false;
+
+    function typeEffect() {
+
+        const currentRole = roles[roleIndex];
+
+        if (deleting) {
+            charIndex--;
+        } else {
+            charIndex++;
+        }
+
+        typingText.textContent = currentRole.substring(0, charIndex);
+
+        let speed = deleting ? 45 : 90;
+
+        if (!deleting && charIndex === currentRole.length) {
+            speed = 1400;
+            deleting = true;
+        } else if (deleting && charIndex === 0) {
+            deleting = false;
+            roleIndex = (roleIndex + 1) % roles.length;
+            speed = 400;
+        }
+
+        setTimeout(typeEffect, speed);
+    }
+
+    typeEffect();
+}

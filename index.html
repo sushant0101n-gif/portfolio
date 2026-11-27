@@ -5,22 +5,34 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sushant Neupane | Portfolio</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💻</text></svg>">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <header>
-        <nav>
-            <h2>Sushant.</h2>
-            <ul>
-                <li><a href="#home">Home</a></li>
-                <li><a href="#about">About</a></li>
-                <li><a href="#skills">Skills</a></li>
-                <li><a href="#projects">Projects</a></li>
-                <li><a href="#contact">Contact</a></li>
-            </ul>
-        </nav>
-    </header>
+<header>
+    <nav>
+        <h2>Sushant.</h2>
+
+        <button class="menu-toggle" id="menu-toggle"
+                aria-label="Open navigation menu"
+                aria-expanded="false"
+                aria-controls="nav-links">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
+        <ul id="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+</header>
+
 
     <!-- Home Section -->
     <section id="home">
@@ -28,7 +40,9 @@
             <img src="profile.jpg" alt="Sushant Neupane" class="profile-img">
 
             <h1>Hello, I'm <span>Sushant Neupane</span></h1>
-            <h3>Computer Engineering Student</h3>
+            <p class="hero-subtitle">
+    <span id="typing-text"></span><span class="typing-cursor">|</span>
+</p>
 
 <p class="hero-description">
     Passionate about technology, programming, and building
@@ -75,6 +89,23 @@
         </p>
     </section>
 
+<section id="journey">
+    <h2>My Coding Journey</h2>
+    <p class="journey-intro">
+        Every step brings me closer to becoming a better developer.
+    </p>
+
+    <div id="journey-root"></div>
+</section>
+<!-- GITHUB SECTION -->
+<section id="github">
+    <h2>My GitHub</h2>
+    <p class="github-intro">
+        Where I build, experiment and share my code.
+    </p>
+
+    <div id="github-root"></div>
+</section>
     <!-- Skills Section - React -->
     <section id="skills">
         <h2>My Skills</h2>
