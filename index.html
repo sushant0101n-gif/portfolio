@@ -22,18 +22,46 @@
         </nav>
     </header>
 
+    <!-- Home Section -->
     <section id="home">
         <div class="hero">
             <img src="profile.jpg" alt="Sushant Neupane" class="profile-img">
 
             <h1>Hello, I'm <span>Sushant Neupane</span></h1>
             <h3>Computer Engineering Student</h3>
+
+<p class="hero-description">
+    Passionate about technology, programming, and building
+    creative solutions. Currently studying Computer Engineering
+    at Gachon University, South Korea.
+</p>
+
+<div class="hero-buttons">
+    <a href="#projects" class="hero-btn primary-btn">
+        Explore My Projects →
+    </a>
+
+    <a href="#contact" class="hero-btn secondary-btn">
+        Contact Me
+    </a>
+    <a href="Sushant_Neupane_CV.pdf" class="hero-btn secondary-btn" download>
+    Download CV ↓
+</a>
+</div>
+
+<div class="hero-details">
+    <span>📍 South Korea</span>
+    <span>💻 Computer Engineering</span>
+    <span>🚀 Aspiring Developer</span>
+</div>
+
             <p>From Nepal | Studying at Gachon University, South Korea</p>
 
             <a href="#projects" class="btn">View My Projects</a>
         </div>
     </section>
 
+    <!-- About Section -->
     <section id="about">
         <h2>About Me</h2>
         <p>
@@ -47,76 +75,54 @@
         </p>
     </section>
 
+    <!-- Skills Section - React -->
     <section id="skills">
         <h2>My Skills</h2>
-
-        <div class="skill-list">
-            <div>HTML</div>
-            <div>CSS</div>
-            <div>JavaScript</div>
-            <div>Python</div>
-            <div>Git</div>
-            <div>GitHub</div>
-        </div>
+        <div id="skills-root"></div>
     </section>
 
+    <!-- Projects Section - React -->
     <section id="projects">
         <h2>My Projects</h2>
-
-        <div class="project-list">
-
-          
-<div class="project">
-    <h3>Student Budget Tracker</h3>
-    <p>
-        A web application designed to manage
-        student income, expenses and balance.
-    </p>
-
-    <a href="https://sushant0101n-gif.github.io/team-4-project/"
-       target="_blank">Live Demo</a>
-
-    <a href="https://github.com/sushant0101n-gif/team-4-project/blob/main/index.html"
-       target="_blank">Source Code</a>
-</div>
-
-
-            <div class="project">
-                <h3>Book Search App</h3>
-                <p>
-                    A web application that allows users
-                    to search for books using an API.
-                </p>
-                <a href="https://sushant0101n-gif.github.io/web-programming-202537254-/week7/book%20search.html"
-                   target="_blank">Live Demo</a>
-            </div>
-
-            <div class="project">
-                <h3>Pokémon Explorer</h3>
-                <p>
-                    Search for Pokémon and explore their
-                    images, types, abilities and stats.
-                </p>
-                <a href="https://sushant0101n-gif.github.io/web-programming-202537254-/Week_6/pokemon%20explorer.html"
-                   target="_blank">Live Demo</a>
-            </div>
-
-        </div>
+        <div id="projects-root"></div>
     </section>
 
+    <!-- Contact Section -->
     <section id="contact">
         <h2>Contact Me</h2>
-        <p>GitHub:
+
+        <p>
+            GitHub:
             <a href="https://github.com/sushant0101n-gif"
                target="_blank">Visit My GitHub</a>
         </p>
-       <p>Email: <a href="mailto:sushant0101n@gmail.com">sushant0101n@gmail.com</a></p>
+
+        <p>
+            Email:
+            <a href="mailto:sushant0101n@gmail.com">
+                sushant0101n@gmail.com
+            </a>
+        </p>
+
+        <!-- React Contact Form -->
+        <div id="contact-root"></div>
     </section>
 
+    <!-- Footer -->
     <footer>
         <p>© 2026 Sushant Neupane. All rights reserved.</p>
     </footer>
 
+    <!-- React Libraries -->
+    <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+    <!-- React Application -->
+    <script type="text/babel" src="react-app.js"></script>
+
+    <!-- Normal JavaScript -->
     <script src="script.js"></script>
+
 </body>
 </html>
