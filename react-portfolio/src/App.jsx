@@ -11,7 +11,7 @@ import Journey from "./pages/Journey";
 import GitHub from "./pages/GitHub";
 function App() {
     return (
-        <BrowserRouter basename="/portfolio/react-portfolio">
+        <BrowserRouter basename="/portfolio/react-portfolio/dist">
             <Routes>
                 <Route path="/" element={<Layout />}>
                     <Route index element={<Home />} />

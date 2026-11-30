@@ -4,5 +4,5 @@ import { defineConfig } from 'vite'
 
 export default defineConfig({
   plugins: [react()],
-  base: '/portfolio/react-portfolio/',
+ base: '/portfolio/react-portfolio/dist/',
 })
