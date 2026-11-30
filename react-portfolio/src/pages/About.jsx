@@ -25,7 +25,7 @@ function About() {
             <h2>My Resume</h2>
 
             <a
-                href="/Sushant_Neupane_CV.pdf"
+                href={`${import.meta.env.BASE_URL}Sushant_Neupane_CV.pdf`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="btn"

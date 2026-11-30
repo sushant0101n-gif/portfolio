@@ -30,7 +30,7 @@ function Home() {
                     </Link>
 
                     <a
-                        href="/Sushant_Neupane_CV.pdf"
+                        href={`${import.meta.env.BASE_URL}Sushant_Neupane_CV.pdf`}
                         download
                         className="btn"
                     >
@@ -41,7 +41,7 @@ function Home() {
 
             <div className="hero-image">
                 <img
-                    src="/profile.jpg"
+                    src={`${import.meta.env.BASE_URL}profile.jpg`}
                     alt="Sushant Neupane"
                 />
             </div>
