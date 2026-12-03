@@ -1,115 +1,105 @@
 
 import { useState } from "react";
+import { Link } from "react-router-dom";
+import useFetch from "../hooks/useFetch";
 import projects from "../data";
 
 function Projects() {
     const [filter, setFilter] = useState("All");
-    const [selectedProject, setSelectedProject] = useState(null);
 
-    const filters = ["All", "JavaScript", "API", "HTML"];
+    const { data: repos, loading, error } = useFetch(
+        "https://api.github.com/users/sushant0101n-gif/repos?sort=updated&per_page=100"
+    );
 
-    const filteredProjects =
-        filter === "All"
-            ? projects
-            : projects.filter((project) =>
-                project.technologies.includes(filter)
-            );
+    if (loading) {
+        return (
+            <section className="projects-page">
+                <h1>Loading Projects...</h1>
+            </section>
+        );
+    }
+
+    if (error) {
+        return (
+            <section className="projects-page">
+                <h1>Error Loading Projects</h1>
+                <p>{error}</p>
+            </section>
+        );
+    }
+
+    const languages = [
+        "All",
+        ...new Set(repos.map((repo) => repo.language).filter(Boolean))
+    ];
+
+    const filteredRepos = filter === "All"
+        ? repos
+        : repos.filter((repo) => repo.language === filter);
 
     return (
         <section className="projects-page" id="projects">
-            <h1>My Projects</h1>
-
-            <p>Here are some of the projects I have worked on.</p>
+            <h1>My GitHub Projects</h1>
+            <p>Explore my projects directly from GitHub.</p>
 
             <div className="project-filters">
-                {filters.map((item) => (
+                {languages.map((language) => (
                     <button
-                        key={item}
-                        className={filter === item ? "active-filter" : ""}
-                        onClick={() => setFilter(item)}
+                        key={language}
+                        className={filter === language ? "active-filter" : ""}
+                        onClick={() => setFilter(language)}
                     >
-                        {item}
+                        {language}
                     </button>
                 ))}
             </div>
 
             <p className="project-count">
-                Showing <strong>{filteredProjects.length}</strong> projects
+                Showing <strong>{filteredRepos.length}</strong> repositories
             </p>
 
             <div className="project-list">
-                {filteredProjects.map((project) => (
-                    <div className="project" key={project.id}>
-                        <h2>{project.title}</h2>
+                {filteredRepos.map((repo) => {
+                    const oldProject = projects.find(
+                        (project) =>
+                            project.github.endsWith(repo.name)
+                    );
 
-                        <p>{project.description}</p>
+                    return (
+                        <div className="project" key={repo.id}>
+                            <h2>{repo.name}</h2>
 
-                        <div className="project-tech">
-                            {project.technologies.map((tech) => (
-                                <span key={tech}>{tech}</span>
-                            ))}
-                        </div>
+                            <p>
+                                {repo.description || "No description available."}
+                            </p>
 
-                        <button
-                            className="project-details-btn"
-                            onClick={() => setSelectedProject(project)}
-                        >
-                            View Details
-                        </button>
-                    </div>
-                ))}
-            </div>
+                            <div className="project-tech">
+                                <span>{repo.language || "Other"}</span>
+                                <span>Stars: {repo.stargazers_count}</span>
+                                <span>Forks: {repo.forks_count}</span>
+                            </div>
 
-            {selectedProject && (
-                <div
-                    className="project-modal-overlay"
-                    onClick={() => setSelectedProject(null)}
-                >
-                    <div
-                        className="project-modal"
-                        onClick={(e) => e.stopPropagation()}
-                    >
-                        <button
-                            className="modal-close"
-                            onClick={() => setSelectedProject(null)}
-                        >
-                            ×
-                        </button>
+                            <Link
+                                to={`/projects/${repo.name}`}
+                                className="project-details-btn"
+                            >
+                                View Details
+                            </Link>
 
-                        <h2>{selectedProject.title}</h2>
-
-                        <p>{selectedProject.description}</p>
-
-                        <h3>Technologies Used</h3>
-
-                        <div className="project-tech">
-                            {selectedProject.technologies.map((tech) => (
-                                <span key={tech}>{tech}</span>
-                            ))}
-                        </div>
-
-                        <div className="modal-buttons">
-                            {selectedProject.github && (
+                            {oldProject && oldProject.demo && (
                                 <a
-                                    href={selectedProject.github}
+                                    href={oldProject.demo}
                                     target="_blank"
                                     rel="noopener noreferrer"
+                                    className="btn"
                                 >
-                                    GitHub Repository ↗
+                                    Live Demo
                                 </a>
                             )}
-
-                            <a
-                                href={selectedProject.demo}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                            >
-                                Live Demo ↗
-                            </a>
                         </div>
-                    </div>
-                </div>
-            )}
+                    );
+                })}
+            </div>
         </section>
     );
 }

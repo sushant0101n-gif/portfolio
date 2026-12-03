@@ -1,8 +1,60 @@
 
+import useFetch from "../hooks/useFetch";
+
 function About() {
+    const { data: user, loading, error } = useFetch(
+        "https://api.github.com/users/sushant0101n-gif"
+    );
+
+    if (loading) {
+        return (
+            <section className="about-page">
+                <h1>Loading GitHub Profile...</h1>
+            </section>
+        );
+    }
+
+    if (error || !user) {
+        return (
+            <section className="about-page">
+                <h1>Unable to Load GitHub Profile</h1>
+                <p>{error}</p>
+            </section>
+        );
+    }
+
     return (
         <section className="about-page">
             <h1>About Me</h1>
+
+            <div className="github-profile">
+                <img
+                    src={user.avatar_url}
+                    alt="GitHub profile"
+                    width="150"
+                />
+
+                <h2>{user.name || user.login}</h2>
+
+                <p>{user.bio || "Computer Engineering Student"}</p>
+
+                <div className="project-tech">
+                    <span>Followers: {user.followers}</span>
+                    <span>Following: {user.following}</span>
+                    <span>Public Repositories: {user.public_repos}</span>
+                </div>
+
+                <a
+                    href={user.html_url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn"
+                >
+                    Visit My GitHub
+                </a>
+            </div>
+
+            <h2>My Background</h2>
 
             <p>
                 I'm Sushant Neupane, a Computer Engineering student
