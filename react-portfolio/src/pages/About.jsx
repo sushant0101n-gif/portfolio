@@ -73,7 +73,34 @@ function About() {
                 I have been building practical experience with web
                 development, APIs, and programming.
             </p>
+<h2>My Technical Skills</h2>
 
+<p>
+    Through my coursework and personal projects, I have been
+    developing skills in both frontend and backend development.
+</p>
+
+<div className="project-tech">
+    <span>HTML</span>
+    <span>CSS</span>
+    <span>JavaScript</span>
+    <span>React</span>
+    <span>Node.js</span>
+    <span>npm</span>
+    <span>HTTP Server</span>
+    <span>File System (fs)</span>
+    <span>JSON</span>
+    <span>Git & GitHub</span>
+</div>
+
+<h2>Backend Development</h2>
+
+<p>
+    I have started exploring backend development with Node.js.
+    I learned how to create HTTP servers, handle different routes,
+    work with environment variables using dotenv, and read and
+    write JSON files using the File System module.
+</p>
             <h2>My Resume</h2>
 
             <a
