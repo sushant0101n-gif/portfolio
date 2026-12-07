@@ -42,6 +42,43 @@ function Projects() {
             <h1>My GitHub Projects</h1>
             <p>Explore my projects directly from GitHub.</p>
 
+<h2>Featured Projects</h2>
+
+<div className="project-list">
+    {projects.map((project) => (
+        <div className="project" key={project.id}>
+            <h2>{project.title}</h2>
+
+            <p>{project.description}</p>
+
+            <div className="project-tech">
+                {project.technologies.map((tech) => (
+                    <span key={tech}>{tech}</span>
+                ))}
+            </div>
+
+            <a
+                href={project.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn"
+            >
+                GitHub
+            </a>
+
+            <a
+                href={project.demo}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn"
+            >
+                Live Demo
+            </a>
+        </div>
+    ))}
+</div>
+
+
             <div className="project-filters">
                 {languages.map((language) => (
                     <button
