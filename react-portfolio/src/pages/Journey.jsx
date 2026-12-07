@@ -19,6 +19,14 @@ function Journey() {
             description: "Built interactive projects including a Book Search App and Pokémon Explorer.",
             icon: "🚀"
         },
+
+{
+    year: "2026",
+    title: "Backend Development with Node.js",
+    description: "Built a Node.js server using HTTP, file system operations, environment variables, and JSON data handling. Also created a Student Grade Calculator CLI.",
+    icon: "⚙️"
+},
+
         {
             year: "2026",
             title: "Team Project",
