@@ -7,11 +7,25 @@ import projects from "../data";
 function Projects() {
     const [filter, setFilter] = useState("All");
 
-    const { data: repos, loading, error } = useFetch(
+    // Fetch GitHub repositories
+    const {
+        data: repos,
+        loading,
+        error
+    } = useFetch(
         "https://api.github.com/users/sushant0101n-gif/repos?sort=updated&per_page=100"
     );
 
-    if (loading) {
+    // Fetch featured projects from Node.js
+    const {
+        data: apiProjects,
+        loading: apiLoading,
+        error: apiError
+    } = useFetch(
+        "https://week14-2-node-server.onrender.com/projects"
+    );
+
+    if (loading || apiLoading) {
         return (
             <section className="projects-page">
                 <h1>Loading Projects...</h1>
@@ -22,7 +36,7 @@ function Projects() {
     if (error) {
         return (
             <section className="projects-page">
-                <h1>Error Loading Projects</h1>
+                <h1>Error Loading GitHub Projects</h1>
                 <p>{error}</p>
             </section>
         );
@@ -39,45 +53,42 @@ function Projects() {
 
     return (
         <section className="projects-page" id="projects">
-            <h1>My GitHub Projects</h1>
-            <p>Explore my projects directly from GitHub.</p>
+            <h1>My Projects</h1>
+            <p>Explore my featured projects and GitHub repositories.</p>
 
-<h2>Featured Projects</h2>
+            <h2>Featured Projects</h2>
 
-<div className="project-list">
-    {projects.map((project) => (
-        <div className="project" key={project.id}>
-            <h2>{project.title}</h2>
+            {apiError ? (
+                <p>Unable to load featured projects from Node.js.</p>
+            ) : (
+                <div className="project-list">
+                    {apiProjects && apiProjects.map((project) => (
+                        <div className="project" key={project.id}>
+                            <h2>{project.title}</h2>
 
-            <p>{project.description}</p>
+                            <p>{project.description}</p>
 
-            <div className="project-tech">
-                {project.technologies.map((tech) => (
-                    <span key={tech}>{tech}</span>
-                ))}
-            </div>
+                            <div className="project-tech">
+                                {project.technologies.map((tech) => (
+                                    <span key={tech}>{tech}</span>
+                                ))}
+                            </div>
 
-            <a
-                href={project.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn"
-            >
-                GitHub
-            </a>
+                            <a
+                                href={project.github}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="btn"
+                            >
+                                GitHub
+                            </a>
+                        </div>
+                    ))}
+                </div>
+            )}
 
-            <a
-                href={project.demo}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn"
-            >
-                Live Demo
-            </a>
-        </div>
-    ))}
-</div>
-
+            <h2>My GitHub Repositories</h2>
+            <p>Explore my repositories directly from GitHub.</p>
 
             <div className="project-filters">
                 {languages.map((language) => (
